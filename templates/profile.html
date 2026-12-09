@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block heading %}My Profile{% endblock %}
+{% block content %}
+<section class="profile-hero card">
+  <div class="profile-avatar">{{ (student.name or 'S')[:1]|upper }}</div>
+  <div class="profile-hero-copy">
+    <span class="pill">✦ YOUR STUDENT IDENTITY</span>
+    <h2>{{ student.name or 'Student Name' }}</h2>
+    <p>{{ student.branch or 'Add your branch' }} · {{ student.year or 'Add your current year' }}</p>
+    <div class="profile-chips"><span>🎓 {{ student.college or 'College not added' }}</span><span>🚀 {{ student.goal or 'Career goal not added' }}</span></div>
+  </div>
+  <div class="profile-status"><strong>PROFILE</strong><span>EDITABLE</span><small>Saved details sync to internships</small></div>
+</section>
+<section class="page-intro profile-intro"><h2>Build your <em>career identity.</em></h2><p>Keep your academic details, skills and career preferences in one place. Your saved information is also used in the Internship Dashboard.</p></section>
+<form method="post" class="profile-form">
+  <section class="card profile-section">
+    <div class="profile-section-head"><span class="profile-section-icon">◎</span><div><h3>Personal & academic details</h3><p>Basic information used to understand your student profile.</p></div></div>
+    <div class="form-grid">
+      <label>Full name<input name="name" value="{{student.name or ''}}" placeholder="Your full name" required></label>
+      <label>College<input name="college" value="{{student.college or ''}}" placeholder="College name" required></label>
+      <label>Branch / department<input name="branch" value="{{student.branch or ''}}" placeholder="e.g. Computer Science" required></label>
+      <label>Current year<input name="year" value="{{student.year or ''}}" placeholder="e.g. 2nd Year" required></label>
+      <label>Current CGPA<input name="cgpa" type="number" min="0" max="10" step="0.01" value="{{student.cgpa or ''}}" placeholder="e.g. 8.5"></label>
+      <label>Expected graduation year<input name="graduation_year" type="number" min="2024" max="2040" value="{{student.graduation_year or ''}}" placeholder="e.g. 2028"></label>
+    </div>
+  </section>
+  <section class="card profile-section">
+    <div class="profile-section-head"><span class="profile-section-icon">✧</span><div><h3>Skills & career direction</h3><p>Add comma-separated skills so internship opportunities can be checked against them.</p></div></div>
+    <div class="form-grid">
+      <label class="full-field">Technical skills<input name="skills" value="{{student.skills or ''}}" placeholder="Python, C, Java, HTML, CSS, SQL"></label>
+      <label>Career goal<input name="goal" value="{{student.goal or ''}}" placeholder="e.g. Software Developer" required></label>
+      <label>Preferred job role<input name="preferred_role" value="{{student.preferred_role or ''}}" placeholder="e.g. Web Developer / Data Analyst"></label>
+      <label class="full-field">Preferred work location<input name="preferred_location" value="{{student.preferred_location or ''}}" placeholder="e.g. Bengaluru, Remote, Any location"></label>
+    </div>
+  </section>
+  <div class="profile-save-row"><p>Changes are saved to your student profile and reflected in the Internship Dashboard.</p><button class="btn primary" type="submit">Save & sync profile ↗</button></div>
+</form>
+{% endblock %}

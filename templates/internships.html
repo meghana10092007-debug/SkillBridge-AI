@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block heading %}Internship Updates{% endblock %}
+{% block content %}
+<section class="page-intro"><span class="pill">✦ OPPORTUNITIES BOARD</span><h2>Discover your next <em>opportunity.</em></h2><p>Newly added internships appear first. Your eligibility profile below is automatically loaded from My Profile.</p></section>
+<section class="card eligibility-panel">
+  <div class="eligibility-top"><div><span class="eyebrow">LIVE PROFILE SYNC</span><h3> Your Eligibility Profile</h3><p>These details come directly from your saved My Profile information.</p></div><a class="btn" href="{{url_for('profile')}}">Edit My Profile ↗</a></div>
+  <div class="eligibility-grid">
+    <div class="eligibility-item"><small>STUDENT</small><strong>{{student.name or 'Not added'}}</strong></div>
+    <div class="eligibility-item"><small>COLLEGE</small><strong>{{student.college or 'Not added'}}</strong></div>
+    <div class="eligibility-item"><small>BRANCH & YEAR</small><strong>{{student.branch or 'Not added'}} · {{student.year or 'Not added'}}</strong></div>
+    <div class="eligibility-item"><small>CGPA</small><strong>{{student.cgpa if student.cgpa else 'Not added'}}</strong></div>
+    <div class="eligibility-item"><small>GRADUATION YEAR</small><strong>{{student.graduation_year or 'Not added'}}</strong></div>
+    <div class="eligibility-item"><small>CAREER GOAL</small><strong>{{student.goal or 'Not added'}}</strong></div>
+    <div class="eligibility-item"><small>PREFERRED ROLE</small><strong>{{student.preferred_role or 'Not added'}}</strong></div>
+    <div class="eligibility-item"><small>PREFERRED LOCATION</small><strong>{{student.preferred_location or 'Not added'}}</strong></div>
+  </div>
+  <div class="eligibility-skills"><small>YOUR SKILLS</small><div class="skill-tags">{% for skill in profile_skills %}<span>{{skill}}</span>{% else %}<span class="skill-empty">Add skills in My Profile to see skill matches here.</span>{% endfor %}</div></div>
+</section>
+<section class="card upload-card"><h3>Internship manager · Add a new release</h3><form action="/internships/add" method="post" class="upload-form"><input name="title" placeholder="Internship title" required><input name="company" placeholder="Company" required><input name="location" placeholder="Location / Remote"><input name="link" type="url" placeholder="Official application URL (https://...)"><input name="description" placeholder="Eligibility / skills / details"><button class="btn primary">Publish opportunity ↗</button></form></section>
+<section class="section-head"><div><span class="eyebrow">LATEST FIRST</span><h3>Recently added internships</h3></div></section>
+<section class="intern-grid">{% for x in opportunities %}{% set match=eligibility[x.id] %}<article class="card intern-card"><span class="tiny-badge">NEW · {{x.created_at}}</span><h3>{{x.title}}</h3><b>{{x.company}}</b><p>{{x.location}} · {{x.description}}</p><div class="match-result"><strong>{{match.review}}</strong>{% if match.matched %}<p>Matching profile skills: {{match.matched|join(', ')}}</p>{% else %}<p>No direct skill keyword found in the opportunity details. Read the requirements carefully.</p>{% endif %}</div>{% if x.link %}<a class="text-link" href="{{x.link}}" target="_blank" rel="noopener">Open application ↗</a>{% endif %}</article>{% else %}<article class="card intern-card"><h3>No internship releases added yet</h3><p>Add a verified opportunity above. The latest entry will appear first.</p></article>{% endfor %}</section>
+<p class="disclaimer">Eligibility indicators are basic skill-keyword suggestions only, not an official eligibility decision. Always verify CGPA, branch, year, location and other conditions in the internship's original announcement. This local version displays opportunities added by an administrator; it does not automatically monitor external job boards.</p>
+{% endblock %}
