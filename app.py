@@ -158,5 +158,11 @@ def analytics():
 def summary():
     s,skills,readiness,p,c,i=dashboard_data()
     return jsonify(readiness=readiness,skills=skills,practice_sessions=p,courses=c,internships=i)
-if __name__=="__main__":
-    init_db();app.run(host="127.0.0.1",port=5000,debug=True)
+init_db()
+
+if __name__ == "__main__":
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=False
+    )
